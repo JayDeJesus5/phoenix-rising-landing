@@ -268,6 +268,26 @@
     font-size:0.74rem;
     color:var(--ink-soft);
   }
+  .consent-check{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:14px 0;
+    padding:12px;
+    border:1px solid var(--line);
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .consent-check input{
+    width:auto;
+    margin-top:2px;
+    flex-shrink:0;
+  }
+  .consent-check a{
+    color:var(--accent);
+    text-decoration:underline;
+  }
   .success-msg{
     display:none;
     padding:18px;
@@ -532,6 +552,12 @@
         </div>
         <div class="field-row">
           <div class="field full">
+            <span class="label">Phone</span>
+            <input type="tel" name="phone" placeholder="(555) 555-5555" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field full">
             <span class="label">Property address</span>
             <input type="text" name="address" placeholder="Street address, or nearest cross streets if unaddressed" required>
           </div>
@@ -561,12 +587,16 @@
             <input type="text" name="size" placeholder="e.g. 4.2 acres, or 1,450 sq ft">
           </div>
         </div>
+        <label class="consent-check">
+          <input type="checkbox" name="sms_consent" required>
+          <span>I agree to be contacted by Phoenix Rising Acquisitions by phone and text message about my property inquiry, including autodialed and automated messages. Message and data rates may apply. Message frequency varies. Reply STOP to opt out at any time. See our <a href="https://web-production-68ce6.up.railway.app/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://web-production-68ce6.up.railway.app/terms" target="_blank" rel="noopener">Terms and Conditions</a>.</span>
+        </label>
         <button type="submit" class="btn">Get My Cash Offer →</button>
       </form>
       <div class="success-msg mono" id="successMsg">
-        Request received — we'll review the property and reply by email within 1 business day.
+        Request received — we'll review the property and reply within 1 business day.
       </div>
-      <p class="fine">By submitting, you agree to be contacted about your property. No cost, no obligation to accept.</p>
+      <p class="fine">No cost, no obligation to accept our offer.</p>
     </div>
   </div>
 </section>
@@ -721,14 +751,39 @@
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var data = new FormData(form);
-    fetch('/', {
+
+    var fullName = (data.get('name') || '').trim();
+    var spaceIdx = fullName.indexOf(' ');
+    var firstName = spaceIdx === -1 ? fullName : fullName.slice(0, spaceIdx);
+    var lastName = spaceIdx === -1 ? '' : fullName.slice(spaceIdx + 1);
+
+    var notesParts = [];
+    if (data.get('property_type')) notesParts.push('Property type: ' + data.get('property_type'));
+    if (data.get('location')) notesParts.push('County & state: ' + data.get('location'));
+    if (data.get('parcel_id')) notesParts.push('Parcel ID: ' + data.get('parcel_id'));
+    if (data.get('size')) notesParts.push('Acreage/sq ft: ' + data.get('size'));
+
+    var netlifySubmit = fetch('/', {
       method: 'POST',
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
       body: new URLSearchParams(data).toString()
-    }).then(function(){
-      form.classList.add('hide');
-      document.getElementById('successMsg').classList.add('show');
-    }).catch(function(){
+    });
+
+    var crmSubmit = fetch('https://web-production-68ce6.up.railway.app/api/leads/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        firstName: firstName,
+        lastName: lastName,
+        phone: data.get('phone'),
+        email: data.get('email'),
+        propertyAddress: data.get('address'),
+        notes: notesParts.join('\n'),
+        consent: !!data.get('sms_consent')
+      })
+    });
+
+    Promise.allSettled([netlifySubmit, crmSubmit]).then(function(){
       form.classList.add('hide');
       document.getElementById('successMsg').classList.add('show');
     });
