@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="We buy houses in Toledo, Ohio for cash, as-is. No commissions, no repairs, no showings. Get a no-obligation cash offer within 48 hours." />
+<link rel="icon" href="data:," />
+<title>We Buy Houses in Toledo, OH — Cash Offer | Phoenix Rising Acquisitions</title>
+
+<!--
+  Lead routing: the form posts to the Phoenix Rising CRM (/api/leads/submit, channel
+  "facebook_toledo") and also sends a backup copy to Netlify Forms ("toledo-offer").
+  If the CRM can't be reached the lead is kept in the browser and re-sent on the next visit.
+-->
+
+<!-- Meta Pixel — Phoenix Rising Acquisitions (1658731362961132) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1658731362961132');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1658731362961132&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+
+<style>
+  :root{
+    --bg:#160b04;
+    --bg2:#1d0f06;
+    --panel:#211106;
+    --panel2:#2a1608;
+    --ink:#f7ead9;
+    --muted:#d8b48f;
+    --faint:#a97e57;
+    --line:#4a2a12;
+    --line2:#6b3d18;
+    --orange:#ff7a1a;
+    --amber:#ffb52e;
+    --red:#f0441e;
+    --grad:linear-gradient(92deg,var(--red),var(--orange) 55%,var(--amber));
+    --serif:Georgia,'Times New Roman',Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--orange)}
+  button,input,select{font:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(22,11,4,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+  .pr{
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;
+    color:var(--orange);border:1.5px solid var(--orange);padding:3px 6px;line-height:1;
+  }
+  .brand-name{font-family:var(--serif);font-weight:700;font-size:18px;white-space:nowrap}
+  nav.head-nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+  nav.head-nav a.navlink{
+    font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none;
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  nav.head-nav a.navlink:hover{color:var(--ink)}
+  .call-btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.02em;
+    color:#1c0d02;background:var(--grad);padding:0 18px;min-height:48px;
+    box-shadow:0 0 22px rgba(255,110,20,.35);
+  }
+  .call-btn svg{flex:none}
+  .call-btn:active{transform:translateY(1px)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 560px at 88% 8%,rgba(240,68,30,.28),transparent 62%),
+      radial-gradient(700px 500px at 70% 90%,rgba(255,122,26,.14),transparent 60%),
+      var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,140,50,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,140,50,.05) 1px,transparent 1px);
+    background-size:180px 180px;
+    mask-image:linear-gradient(100deg,transparent 30%,#000 85%);
+    -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 85%);
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:1.05fr .95fr;
+    gap:44px;padding:34px 0 56px;align-items:start;
+  }
+  .coords{
+    display:flex;justify-content:space-between;gap:16px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);
+    text-transform:uppercase;margin-bottom:30px;
+  }
+  .kicker{
+    font-family:var(--mono);font-size:12px;letter-spacing:.22em;
+    color:var(--orange);text-transform:uppercase;margin:0 0 16px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(38px,5.2vw,62px);line-height:1.08;margin:0 0 20px;
+    letter-spacing:-.01em;
+  }
+  h1 .hl{color:var(--amber)}
+  .lede{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:34em}
+  .lede strong{color:var(--ink)}
+  .trust-row{
+    display:flex;flex-wrap:wrap;gap:8px 0;list-style:none;margin:0 0 28px;padding:0;
+    font-family:var(--mono);font-size:13px;color:var(--muted);
+  }
+  .trust-row li{display:flex;align-items:center}
+  .trust-row li+li::before{content:"·";margin:0 12px;color:var(--faint)}
+  .hero-call{font-size:15px;color:var(--muted);margin:0}
+  .hero-call a{
+    color:var(--ink);font-weight:700;text-decoration:none;
+    border-bottom:2px solid var(--orange);padding:10px 0;display:inline-block;
+  }
+
+  /* ---------- form card ---------- */
+  .form-card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line2);
+    box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,140,50,.06);
+    padding:26px 26px 22px;scroll-margin-top:96px;
+  }
+  .form-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .form-title{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0}
+  .step-count{font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap}
+  .progress{height:4px;background:#3a1e0a;margin:12px 0 20px;overflow:hidden}
+  .progress-bar{height:100%;width:50%;background:var(--grad);transition:width .35s ease}
+  .form-h{font-family:var(--serif);font-size:25px;line-height:1.2;margin:0 0 6px}
+  .form-sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+  .field{margin-bottom:18px}
+  label.flabel,.flabel{
+    display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+  }
+  input[type="text"],input[type="tel"],input[type="email"]{
+    width:100%;background:#170b03;border:1px solid var(--line2);color:var(--ink);
+    padding:14px 14px;font-size:16px;border-radius:0;outline:none;min-height:52px;
+  }
+  input::placeholder{color:#8a6a4a}
+  input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,26,.18)}
+  input.err{border-color:#ff5a3c;box-shadow:0 0 0 3px rgba(255,90,60,.16)}
+  .err-msg{display:none;color:#ff8a70;font-size:13.5px;margin-top:7px}
+  .err-msg.show{display:block}
+
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .chip span{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    min-height:52px;padding:10px 8px;font-size:14.5px;line-height:1.3;
+    border:1px solid var(--line2);background:#170b03;color:var(--muted);
+    transition:border-color .15s,color .15s,background .15s;
+  }
+  .chip input:checked+span{
+    border-color:var(--orange);color:var(--ink);
+    background:rgba(255,122,26,.14);box-shadow:inset 0 0 0 1px var(--orange);
+  }
+  .chip input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    background:var(--grad);color:#1c0d02;border:0;cursor:pointer;
+    font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;padding:17px 18px;min-height:58px;
+    box-shadow:0 8px 28px rgba(255,110,20,.32);
+  }
+  .cta:active{transform:translateY(1px)}
+  .back-link{
+    background:none;border:0;color:var(--muted);cursor:pointer;padding:12px 4px;
+    font-family:var(--mono);font-size:13px;min-height:44px;
+  }
+  .back-link:hover{color:var(--ink)}
+  .form-foot{font-size:13px;color:var(--faint);text-align:center;margin:14px 0 0}
+  .form-foot a{color:var(--muted)}
+  .addr-echo{
+    display:none;border:1px solid var(--line);background:rgba(255,122,26,.07);
+    padding:11px 14px;font-size:14.5px;color:var(--muted);margin-bottom:18px;
+  }
+  .addr-echo strong{color:var(--ink)}
+  .addr-echo.show{display:block}
+
+  .consent{
+    display:flex;gap:12px;align-items:flex-start;cursor:pointer;
+    border:1px solid var(--line);background:rgba(0,0,0,.22);
+    padding:14px 14px;margin-bottom:18px;
+  }
+  .consent input[type="checkbox"]{
+    width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--orange);cursor:pointer;
+  }
+  .consent .ctext{font-size:13px;line-height:1.55;color:var(--muted)}
+  .consent a{color:var(--orange)}
+
+  .step{display:none}
+  .step.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .step.active{animation:none}
+    .progress-bar{transition:none}
+  }
+
+  .thanks{text-align:left;padding:8px 0 4px}
+  .thanks .check{
+    width:54px;height:54px;border:2px solid var(--orange);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+    color:var(--amber);
+  }
+  .thanks h2{font-family:var(--serif);font-size:28px;margin:0 0 10px;line-height:1.2}
+  .thanks p{color:var(--muted);margin:0 0 14px}
+  .thanks .next{list-style:none;margin:0 0 20px;padding:0}
+  .thanks .next li{
+    display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);
+    color:var(--muted);font-size:15px;
+  }
+  .thanks .next b{font-family:var(--mono);color:var(--orange);font-size:13px;padding-top:2px}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end;margin-bottom:38px}
+  .sec-head .side{color:var(--muted);margin:0;max-width:30em;justify-self:end}
+  h2.sec{font-family:var(--serif);font-size:clamp(30px,4vw,42px);line-height:1.15;margin:0}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .step-col{padding:30px 28px 6px 0}
+  .step-col+.step-col{border-left:1px solid var(--line);padding-left:28px}
+  .step-num{font-family:var(--serif);font-size:42px;font-weight:700;color:var(--red);line-height:1;margin-bottom:16px}
+  .step-col h3{font-family:var(--serif);font-size:20px;margin:0 0 10px}
+  .step-col p{color:var(--muted);margin:0;font-size:15.5px}
+
+  .compare{width:100%;border-collapse:collapse;border:1px solid var(--line)}
+  .compare th,.compare td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .compare thead th{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);font-weight:500;
+  }
+  .compare tbody th{font-weight:500;color:var(--ink);font-size:15.5px}
+  .compare td{color:var(--muted);font-size:15px}
+  .compare td.us{color:var(--orange);font-family:var(--mono);font-size:14px}
+  .compare tr:last-child th,.compare tr:last-child td{border-bottom:0}
+
+  .buy-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+  .buy-cell{padding:24px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .buy-cell:nth-child(4n){border-right:0}
+  .buy-cell:nth-child(n+5){border-bottom:0}
+  .buy-cell .n{font-family:var(--mono);font-size:12px;color:var(--orange);margin-bottom:12px}
+  .buy-cell h3{font-size:16.5px;margin:0 0 8px;line-height:1.3}
+  .buy-cell p{color:var(--muted);font-size:14.5px;margin:0}
+
+  .areas{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}
+  .areas li{
+    font-family:var(--mono);font-size:13.5px;color:var(--muted);
+    border:1px solid var(--line2);padding:10px 16px;
+  }
+  .areas li strong{color:var(--ink);font-weight:600}
+
+  .faq details{border-top:1px solid var(--line)}
+  .faq details:last-child{border-bottom:1px solid var(--line)}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;
+    align-items:center;padding:20px 2px;font-family:var(--serif);font-size:18.5px;font-weight:700;
+    min-height:44px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--mono);color:var(--orange);font-size:20px;flex:none}
+  .faq details[open] summary::after{content:"×"}
+  .faq .a{color:var(--muted);margin:0;padding:0 2px 22px;max-width:46em}
+
+  .final{text-align:center;padding:78px 0}
+  .final h2{font-family:var(--serif);font-size:clamp(32px,4.6vw,50px);line-height:1.18;margin:0 auto 18px;max-width:16em}
+  .final p{color:var(--muted);margin:0 auto 30px;max-width:34em}
+  .final .cta{width:auto;display:inline-flex;padding:18px 34px;text-decoration:none}
+  .final .or-call{margin:20px 0 0;font-size:15px}
+  .final .or-call a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--orange);padding:10px 0;display:inline-block}
+
+  footer{padding:44px 0 34px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr auto;gap:32px;margin-bottom:34px}
+  .foot-grid h4{margin:0 0 10px;font-size:15px}
+  .foot-grid p{color:var(--muted);font-size:14px;margin:0;max-width:30em}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 24px;align-content:start}
+  .foot-links a{
+    color:var(--muted);text-decoration:none;font-size:14px;
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  .foot-links a:hover{color:var(--ink)}
+  .stamp{
+    width:96px;height:96px;border:1px solid var(--line2);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);
+    text-transform:uppercase;line-height:1.7;padding:10px;
+  }
+  .legal{
+    border-top:1px solid var(--line);padding-top:20px;
+    display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;
+    font-family:var(--mono);font-size:12px;color:var(--faint);
+  }
+  .legal a{color:var(--muted);display:inline-flex;align-items:center;min-height:36px}
+
+  /* sticky mobile call bar */
+  .mobile-bar{display:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:30px;padding:24px 0 44px}
+    .coords{margin-bottom:18px}
+    .buy-grid{grid-template-columns:1fr 1fr}
+    .buy-cell:nth-child(4n){border-right:1px solid var(--line)}
+    .buy-cell:nth-child(2n){border-right:0}
+    .buy-cell:nth-child(n+5){border-bottom:1px solid var(--line)}
+    .buy-cell:nth-child(n+7){border-bottom:0}
+    .steps{grid-template-columns:1fr}
+    .step-col{padding:24px 0 4px}
+    .step-col+.step-col{border-left:0;padding-left:0}
+    .sec-head{grid-template-columns:1fr}
+    .sec-head .side{justify-self:start}
+    .foot-grid{grid-template-columns:1fr}
+    .stamp{display:none}
+  }
+  @media (max-width:640px){
+    nav.head-nav a.navlink{display:none}
+    .brand-name{font-size:15px}
+    .brand-name .acq{display:none}
+    .call-btn{padding:0 12px;font-size:13px;white-space:nowrap;min-height:44px}
+    .head-in{gap:8px;padding:9px 0}
+    .hero-grid{gap:20px;padding:18px 0 36px}
+    .coords{display:none}
+    .kicker{margin-bottom:10px}
+    h1{font-size:32px;margin-bottom:12px}
+    .lede{font-size:15.5px;margin-bottom:14px}
+    .trust-row{margin-bottom:0;font-size:12.5px}
+    .hero-call{display:none}
+    .form-h{font-size:22px}
+    .form-sub{margin-bottom:14px}
+    .form-card{padding:22px 18px 18px}
+    section{padding:48px 0}
+    /* comparison table -> stacked rows */
+    .compare thead{display:none}
+    .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:100%}
+    .compare tr{border-bottom:1px solid var(--line);padding:14px 16px}
+    .compare tr:last-child{border-bottom:0}
+    .compare th,.compare td{border:0;padding:2px 0}
+    .compare tbody th{font-size:16px;margin-bottom:6px}
+    .compare td::before{
+      content:attr(data-label);display:block;
+      font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--faint);margin-bottom:1px;
+    }
+    .compare td{margin-bottom:8px}
+    .compare td:last-child{margin-bottom:0}
+    body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-bar{
+      display:grid;grid-template-columns:1fr 1fr;gap:1px;
+      position:fixed;left:0;right:0;bottom:0;z-index:60;
+      background:var(--line2);border-top:1px solid var(--line2);
+      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    }
+    .mobile-bar a{
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      min-height:60px;text-decoration:none;
+      font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.04em;
+    }
+    .mobile-bar a.bar-call{background:#241205;color:var(--ink)}
+    .mobile-bar a.bar-offer{background:var(--grad);color:#1c0d02;text-transform:uppercase}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Phoenix Rising Acquisitions — back to top">
+      <span class="pr">PR</span>
+      <span class="brand-name">Phoenix Rising<span class="acq"> Acquisitions</span></span>
+    </a>
+    <nav class="head-nav" aria-label="Page">
+      <a class="navlink" href="#how">How it works</a>
+      <a class="navlink" href="#why">Why sell to us</a>
+      <a class="navlink" href="#faq">FAQ</a>
+      <a class="call-btn" href="tel:+15862391441">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (586) 239-1441
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO + FORM ================= -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="coords"><span>Lat 41.65° N — Long 83.54° W</span><span>Toledo, Ohio</span></div>
+        <p class="kicker">Toledo, Ohio</p>
+        <h1>We Buy Houses in <span class="hl">Toledo, Ohio</span> — Cash, As-Is.</h1>
+        <p class="lede">Selling a house that needs work, or one you just need gone? We buy houses directly from owners in Toledo — <strong>any condition, no agents, no showings</strong>, and no waiting on a buyer whose financing falls through.</p>
+        <ul class="trust-row">
+          <li>No commissions</li>
+          <li>No repairs</li>
+          <li>No showings</li>
+          <li>Close on your timeline</li>
+        </ul>
+        <p class="hero-call">Prefer to talk it through? Call <a href="tel:+15862391441">(586) 239-1441</a></p>
+      </div>
+
+      <div class="form-card" id="offer">
+        <form id="lead-form" name="toledo-offer" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="toledo-offer" />
+          <p style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <input type="hidden" name="utm_source" id="utm_source" />
+          <input type="hidden" name="utm_medium" id="utm_medium" />
+          <input type="hidden" name="utm_campaign" id="utm_campaign" />
+          <input type="hidden" name="utm_content" id="utm_content" />
+          <input type="hidden" name="utm_term" id="utm_term" />
+          <div class="form-top">
+            <p class="form-title">Get a no-obligation cash offer</p>
+            <span class="step-count" id="step-count">Step 1 of 2</span>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+          <!-- STEP 1 : property -->
+          <div class="step active" id="step-1">
+            <h2 class="form-h">Where's the house?</h2>
+            <p class="form-sub">Start with the address — takes about a minute, and there's no cost or obligation.</p>
+
+            <div class="field">
+              <label class="flabel" for="address">Property address</label>
+              <input type="text" id="address" name="address" autocomplete="street-address"
+                     placeholder="e.g. 1234 Monroe St, Toledo, OH 43604" />
+              <p class="err-msg" id="err-address">Please enter the property address so we can price it.</p>
+            </div>
+
+            <div class="field">
+              <span class="flabel" id="condition-label">What condition is it in?</span>
+              <div class="chips" role="radiogroup" aria-labelledby="condition-label">
+                <label class="chip"><input type="radio" name="condition" value="Move-in ready" /><span>Move-in ready</span></label>
+                <label class="chip"><input type="radio" name="condition" value="Needs some work" /><span>Needs some work</span></label>
+                <label class="chip"><input type="radio" name="condition" value="Major repairs needed" /><span>Major repairs needed</span></label>
+                <label class="chip"><input type="radio" name="condition" value="Vacant / inherited" /><span>Vacant / inherited</span></label>
+              </div>
+              <p class="err-msg" id="err-condition">Pick the closest match — it won't affect whether we make an offer.</p>
+            </div>
+
+            <div class="field">
+              <span class="flabel" id="timeline-label">How soon do you want to sell?</span>
+              <div class="chips" role="radiogroup" aria-labelledby="timeline-label">
+                <label class="chip"><input type="radio" name="timeline" value="As soon as possible" /><span>As soon as possible</span></label>
+                <label class="chip"><input type="radio" name="timeline" value="Within 30 days" /><span>Within 30 days</span></label>
+                <label class="chip"><input type="radio" name="timeline" value="1–3 months" /><span>1–3 months</span></label>
+                <label class="chip"><input type="radio" name="timeline" value="Just exploring" /><span>Just exploring</span></label>
+              </div>
+              <p class="err-msg" id="err-timeline">Let us know your timeline so we can plan around it.</p>
+            </div>
+
+            <button type="button" class="cta" id="to-step-2">Get my cash offer
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="form-foot">No cost, no obligation to accept our offer.<br />Or call <a href="tel:+15862391441">(586) 239-1441</a></p>
+          </div>
+
+          <!-- STEP 2 : contact -->
+          <div class="step" id="step-2">
+            <h2 class="form-h">Where do we send your offer?</h2>
+            <p class="form-sub">We'll research comparable sales near your house and send a fair, no-obligation offer within 48 hours.</p>
+
+            <div class="addr-echo" id="addr-echo"></div>
+
+            <div class="field">
+              <label class="flabel" for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" />
+              <p class="err-msg" id="err-name">Please tell us your name.</p>
+            </div>
+
+            <div class="field">
+              <label class="flabel" for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(419) 555-5555" />
+              <p class="err-msg" id="err-phone">Please enter a valid phone number so we can reach you with your offer.</p>
+            </div>
+
+            <div class="field">
+              <label class="flabel" for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" />
+              <p class="err-msg" id="err-email">Please enter a valid email address.</p>
+            </div>
+
+            <label class="consent" for="sms-consent">
+              <input type="checkbox" id="sms-consent" name="sms_consent" />
+              <span class="ctext">I agree to be contacted by Phoenix Rising Acquisitions by phone and text message about my property inquiry, including autodialed and automated messages. Message and data rates may apply. Message frequency varies. Reply STOP to opt out at any time, or HELP for help. Consent is not a condition of purchase. See our
+                <a href="https://phoenixrisingacq.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
+                <a href="https://phoenixrisingacq.com/terms" target="_blank" rel="noopener">Terms and Conditions</a>.
+              </span>
+            </label>
+
+            <button type="submit" class="cta" id="submit-btn">Send my cash offer
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="back-link" id="back-to-1">← Back to property details</button>
+            <p class="form-foot">No cost, no obligation to accept our offer.</p>
+          </div>
+
+          <!-- THANK YOU -->
+          <div class="step" id="step-thanks">
+            <div class="thanks">
+              <div class="check" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <h2>Thanks — we've got it.</h2>
+              <p id="thanks-line">We'll review your Toledo house and get back to you with a cash offer within 48 hours.</p>
+              <ul class="next">
+                <li><b>01</b><span>We research comparable sales around your property in Toledo.</span></li>
+                <li><b>02</b><span>You receive a fair, no-obligation cash offer — usually within 48 hours.</span></li>
+                <li><b>03</b><span>If it works for you, pick a closing date. We cover standard closing costs.</span></li>
+              </ul>
+              <p>Need to move faster, or want to add details about the house? Call us at <a href="tel:+15862391441" style="color:var(--ink);font-weight:700">(586) 239-1441</a>.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROCESS ================= -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Process</p>
+          <h2 class="sec">Three steps from property to payout</h2>
+        </div>
+        <p class="side">No listing, no inspection contingencies, no financing to fall through.</p>
+      </div>
+      <div class="steps">
+        <div class="step-col">
+          <div class="step-num">01</div>
+          <h3>Tell us about the house</h3>
+          <p>Address, condition, and your timeline. Takes about a minute — no cleaning, repairs, or showings first.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-num">02</div>
+          <h3>Receive a cash offer</h3>
+          <p>We research comparable sales in your Toledo neighborhood and send a fair, no-obligation offer within 48 hours.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-num">03</div>
+          <h3>Close on your schedule</h3>
+          <p>Accept and pick a closing date that fits your move. We cover standard closing costs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPARISON ================= -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Why sell to us</p>
+          <h2 class="sec">Listing the traditional way vs. selling direct</h2>
+        </div>
+        <p class="side">A house that needs work can sit on the market for months with a traditional listing. Selling direct skips all of it.</p>
+      </div>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">Factor</th><th scope="col">Traditional listing</th><th scope="col">Selling to us</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Commissions &amp; fees</th><td data-label="Traditional listing">Paid by the seller</td><td class="us" data-label="Selling to us">$0</td></tr>
+          <tr><th scope="row">Time to close</th><td data-label="Traditional listing">Can take months</td><td class="us" data-label="Selling to us">On your timeline</td></tr>
+          <tr><th scope="row">Showings required</th><td data-label="Traditional listing">Yes, ongoing</td><td class="us" data-label="Selling to us">None</td></tr>
+          <tr><th scope="row">Repairs &amp; cleaning</th><td data-label="Traditional listing">On you, before listing</td><td class="us" data-label="Selling to us">None — sold as-is</td></tr>
+          <tr><th scope="row">Financing risk</th><td data-label="Traditional listing">Buyer financing can fall through</td><td class="us" data-label="Selling to us">Cash offer, no lender</td></tr>
+          <tr><th scope="row">Closing costs</th><td data-label="Traditional listing">Seller-paid</td><td class="us" data-label="Selling to us">Covered by us</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= WHAT WE BUY ================= -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Acquisition criteria</p>
+          <h2 class="sec">What we buy in Toledo</h2>
+        </div>
+        <p class="side">If the house is underused, distressed, or hard to sell the usual way, we're likely interested.</p>
+      </div>
+      <div class="buy-grid">
+        <div class="buy-cell"><div class="n">01</div><h3>Fixer-uppers &amp; distressed houses</h3><p>Repairs needed, outdated, or storm-damaged — sold as-is, exactly as it sits.</p></div>
+        <div class="buy-cell"><div class="n">02</div><h3>Inherited property</h3><p>A house passed down that you don't plan to keep.</p></div>
+        <div class="buy-cell"><div class="n">03</div><h3>Vacant houses</h3><p>Sitting empty and costing you taxes, insurance, and upkeep every month.</p></div>
+        <div class="buy-cell"><div class="n">04</div><h3>Tired landlords</h3><p>Rental properties you're done managing and maintaining.</p></div>
+        <div class="buy-cell"><div class="n">05</div><h3>Behind on payments</h3><p>Falling behind on payments and need to sell before it gets worse?</p></div>
+        <div class="buy-cell"><div class="n">06</div><h3>Relocating</h3><p>Moving for work or family and need the house handled without months of showings.</p></div>
+        <div class="buy-cell"><div class="n">07</div><h3>Back taxes or liens</h3><p>Tell us what you know about what's owed and we'll talk through your options.</p></div>
+        <div class="buy-cell"><div class="n">08</div><h3>Hard to finance</h3><p>Condition issues that scare off bank buyers are not a dealbreaker for us.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AREAS ================= -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Where we buy</p>
+          <h2 class="sec">All of Toledo</h2>
+        </div>
+        <p class="side">From Downtown and the Old West End to East, North, South, and West Toledo — if it's in Toledo, we'll make you an offer.</p>
+      </div>
+      <ul class="areas">
+        <li><strong>Downtown Toledo</strong></li>
+        <li>Old West End</li>
+        <li>East Toledo</li>
+        <li>North Toledo</li>
+        <li>South Toledo</li>
+        <li>West Toledo</li>
+        <li>Point Place</li>
+        <li>+ everywhere else in Toledo</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <p class="kicker">Questions</p>
+      <h2 class="sec" style="margin-bottom:38px">Frequently asked</h2>
+
+      <details open>
+        <summary>Is there any cost or obligation to get an offer?</summary>
+        <p class="a">None. Submitting your property details costs nothing, and you're never obligated to accept the offer we send back.</p>
+      </details>
+      <details>
+        <summary>How do you calculate my offer?</summary>
+        <p class="a">We look at comparable sales near your house in Toledo, factor in the condition you described and what the house will need, and send a fair cash number — usually within 48 hours. No commissions or closing costs come out of it on your end.</p>
+      </details>
+      <details>
+        <summary>Do I need to clean, clear, or repair anything first?</summary>
+        <p class="a">No. We buy houses as-is — leave the repairs, the cleaning, and anything you don't want to take with you. That's the whole point of selling direct.</p>
+      </details>
+      <details>
+        <summary>How fast can we actually close?</summary>
+        <p class="a">On the date that fits your move — sooner if you need speed, later if you need time. Because we pay cash, there's no lender approval to wait on.</p>
+      </details>
+      <details>
+        <summary>What if I owe back taxes or there's a lien?</summary>
+        <p class="a">That's more common than you'd think, and it doesn't have to stop a conversation. Tell us what you know about what's owed and we'll talk through your options.</p>
+      </details>
+      <details>
+        <summary>What areas do you buy in?</summary>
+        <p class="a">Only the city of Toledo, Ohio. This page is for houses in Toledo — from Downtown and the Old West End to East, North, South, and West Toledo and Point Place.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final" style="border-bottom:0">
+    <div class="wrap">
+      <p class="kicker">Ready when you are</p>
+      <h2>Get a fair cash offer on your Toledo house — no strings attached.</h2>
+      <p>About a minute to submit. An offer back within 48 hours, and no obligation to accept it.</p>
+      <a class="cta" href="#offer">Get my cash offer
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="or-call">Or call <a href="tel:+15862391441">(586) 239-1441</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Phoenix Rising Acquisitions LLC</h4>
+        <p>We purchase houses directly from owners for cash in Toledo, Ohio — as-is, on your timeline.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#why">Why sell to us</a>
+        <a href="#faq">FAQ</a>
+        <a href="tel:+15862391441">(586) 239-1441</a>
+        <a href="https://phoenixrisingacq.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://phoenixrisingacq.com/terms" target="_blank" rel="noopener">Terms and Conditions</a>
+      </nav>
+      <div class="stamp" aria-hidden="true">Toledo, OH<br />Cash · As-Is</div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Phoenix Rising Acquisitions LLC</span>
+      <span>We Buy Houses — Toledo, OH</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="bar-call" href="tel:+15862391441">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call now
+  </a>
+  <a class="bar-offer" href="#offer">Get cash offer</a>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('lead-form');
+  var step1 = document.getElementById('step-1');
+  var step2 = document.getElementById('step-2');
+  var stepThanks = document.getElementById('step-thanks');
+  var progressBar = document.getElementById('progress-bar');
+  var stepCount = document.getElementById('step-count');
+
+  function $(id) { return document.getElementById(id); }
+  function show(el, on) { el.classList.toggle('show', !!on); }
+  function radioVal(name) {
+    var r = form.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : '';
+  }
+  function goTo(step) {
+    [step1, step2, stepThanks].forEach(function (s) { s.classList.remove('active'); });
+    step.classList.add('active');
+    if (step === step1) { progressBar.style.width = '50%'; stepCount.textContent = 'Step 1 of 2'; }
+    if (step === step2) { progressBar.style.width = '100%'; stepCount.textContent = 'Step 2 of 2'; }
+    if (step === stepThanks) { progressBar.style.width = '100%'; stepCount.textContent = 'Done'; }
+  }
+  function scrollToForm() {
+    $('offer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* clear an error as soon as the visitor fixes the field */
+  ['address', 'name', 'phone', 'email'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      this.classList.remove('err');
+      show($('err-' + id), false);
+    });
+  });
+  ['condition', 'timeline'].forEach(function (name) {
+    form.querySelectorAll('input[name="' + name + '"]').forEach(function (r) {
+      r.addEventListener('change', function () { show($('err-' + name), false); });
+    });
+  });
+
+  function validateStep1() {
+    var ok = true, firstBad = null;
+    var address = $('address');
+    if (address.value.trim().length < 6) {
+      address.classList.add('err'); show($('err-address'), true);
+      ok = false; firstBad = firstBad || address;
+    }
+    if (!radioVal('condition')) { show($('err-condition'), true); ok = false; }
+    if (!radioVal('timeline')) { show($('err-timeline'), true); ok = false; }
+    if (firstBad) firstBad.focus();
+    return ok;
+  }
+
+  $('to-step-2').addEventListener('click', function () {
+    if (!validateStep1()) return;
+    var echo = $('addr-echo');
+    echo.innerHTML = 'Your house: <strong></strong><br><span></span>';
+    echo.querySelector('strong').textContent = $('address').value.trim();
+    echo.querySelector('span').textContent =
+      radioVal('condition') + ' · ' + radioVal('timeline');
+    echo.classList.add('show');
+    goTo(step2);
+    scrollToForm();
+    setTimeout(function () { $('name').focus({ preventScroll: true }); }, 450);
+  });
+
+  $('back-to-1').addEventListener('click', function () {
+    goTo(step1);
+    scrollToForm();
+  });
+
+  function validPhone(v) {
+    var digits = v.replace(/\D/g, '');
+    if (digits.length === 11 && digits.charAt(0) === '1') digits = digits.slice(1);
+    return digits.length === 10;
+  }
+  function validEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  }
+
+  /* Meta Pixel Lead event — guarded so a blocked pixel script
+     never breaks form submission. */
+  function fireLeadEvent() {
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'Lead', { content_name: 'Toledo, OH cash offer' });
+    }
+  }
+
+  /* ---------- CRM routing ---------- */
+  var CRM_URL = 'https://web-production-68ce6.up.railway.app/api/leads/submit';
+  var QUEUE_KEY = 'pr_toledo_pending';
+
+  /* Remember where the visitor came from (ad UTM tags) in hidden fields. */
+  var utm = {};
+  (function () {
+    var q = new URLSearchParams(window.location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+      var v = (q.get(k) || '').slice(0, 300);
+      if (v) { utm[k] = v; var el = $(k); if (el) el.value = v; }
+    });
+  })();
+
+  function crmPayload(lead) {
+    var parts = lead.name.trim().split(/\s+/);
+    return {
+      firstName: parts[0],
+      lastName: parts.slice(1).join(' '),
+      phone: lead.phone,
+      email: lead.email,
+      propertyAddress: lead.address,
+      smsConsent: !!lead.sms_consent,
+      channel: 'facebook_toledo',
+      condition: lead.condition,
+      timeline: lead.timeline,
+      utm: utm
+    };
+  }
+
+  function readQueue() {
+    try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function writeQueue(q) {
+    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) {}
+  }
+
+  /* One attempt. Resolves true when the CRM took the lead (a 4xx means it will never accept it, so don't retry). */
+  function postOnce(payload) {
+    return fetch(CRM_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).then(function (res) { return res.ok || (res.status >= 400 && res.status < 500); })
+      .catch(function () { return false; });
+  }
+
+  /* Try now, then again after 2s and 6s. If it still fails, keep it in the browser for the next visit. */
+  function sendToCrm(payload) {
+    var waits = [0, 2000, 6000], i = 0;
+    function next() {
+      postOnce(payload).then(function (ok) {
+        if (ok) return;
+        i += 1;
+        if (i < waits.length) { setTimeout(next, waits[i]); return; }
+        console.error('Toledo lead could not reach the CRM; saved to retry later.');
+        var q = readQueue(); q.push(payload); writeQueue(q);
+      });
+    }
+    next();
+  }
+
+  /* Re-send anything saved from an earlier failed attempt. */
+  (function flushQueue() {
+    var q = readQueue();
+    if (!q.length) return;
+    writeQueue([]);
+    q.forEach(function (payload) {
+      postOnce(payload).then(function (ok) {
+        if (!ok) { var again = readQueue(); again.push(payload); writeQueue(again); }
+      });
+    });
+  })();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true, firstBad = null;
+
+    var name = $('name');
+    if (name.value.trim().length < 2) {
+      name.classList.add('err'); show($('err-name'), true);
+      ok = false; firstBad = firstBad || name;
+    }
+    var phone = $('phone');
+    if (!validPhone(phone.value)) {
+      phone.classList.add('err'); show($('err-phone'), true);
+      ok = false; firstBad = firstBad || phone;
+    }
+    var email = $('email');
+    if (!validEmail(email.value)) {
+      email.classList.add('err'); show($('err-email'), true);
+      ok = false; firstBad = firstBad || email;
+    }
+    if (!ok) { if (firstBad) firstBad.focus(); return; }
+
+    var lead = {
+      address: $('address').value.trim(),
+      condition: radioVal('condition'),
+      timeline: radioVal('timeline'),
+      name: name.value.trim(),
+      phone: phone.value.trim(),
+      email: email.value.trim(),
+      sms_consent: $('sms-consent').checked,
+      market: 'Toledo, OH',
+      source: 'Facebook/Instagram landing page'
+    };
+
+    /* A bot filled the hidden field: pretend it worked, send nothing. */
+    var trap = form.querySelector('input[name="bot-field"]');
+    if (!(trap && trap.value)) {
+      /* Backup copy to Netlify Forms (never blocks or breaks the CRM send). */
+      try {
+        var nf = new URLSearchParams(new FormData(form)).toString();
+        fetch('/toledo', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: nf, keepalive: true })
+          .catch(function () {});
+      } catch (err) {}
+      sendToCrm(crmPayload(lead));
+    }
+
+    fireLeadEvent();
+
+    var first = lead.name.split(/\s+/)[0];
+    $('thanks-line').textContent =
+      'Thanks, ' + first + ' — we\'ll review ' + lead.address +
+      ' and get back to you with a cash offer within 48 hours.';
+
+    goTo(stepThanks);
+    scrollToForm();
+  });
+})();
+</script>
+</body>
+</html>
