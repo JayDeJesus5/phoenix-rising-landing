@@ -931,7 +931,7 @@ src="https://www.facebook.com/tr?id=1658731362961132&ev=PageView&noscript=1"
       /* Backup copy to Netlify Forms (never blocks or breaks the CRM send). */
       try {
         var nf = new URLSearchParams(new FormData(form)).toString();
-        fetch('/toledo', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: nf, keepalive: true })
+        fetch('/toledo/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: nf, keepalive: true })
           .catch(function () {});
       } catch (err) {}
       sendToCrm(crmPayload(lead));
